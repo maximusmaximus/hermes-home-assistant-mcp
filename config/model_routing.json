@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "provider": "venice.ai",
+  "api_base": "https://api.venice.ai/api/v1",
+  "source": "venice_live_api",
+  "catalog_count": 139,
+  "updated_at": "2026-12-14T00:44:54Z",
+  "roles": {
+    "main_agent": {
+      "primary": "deepseek-v4-1-flash-1017-uncensored",
+      "fallbacks": [
+        "qwen-4-35b-a3b",
+        "xiaomi-mimo-v2-6-flash",
+        "claude-haiku-5-5"
+      ],
+      "purpose": "Primary Telegram & MCP conversational orchestrator (1M ctx, tool calling + vision)",
+      "context_tokens": 1000000,
+      "capabilities": {
+        "function_calling": true,
+        "vision": true,
+        "reasoning": true,
+        "e2ee": false
+      },
+      "traits": [
+        "app_default",
+        "default",
+        "function_calling_default"
+      ],
+      "pricing_usd_per_1m": {
+        "input": 0.33,
+        "output": 1.32
+      }
+    },
+    "fast_ops": {
+      "primary": "qwen-4-35b-a3b",
+      "fallbacks": [
+        "xiaomi-mimo-v2-6-flash",
+        "claude-haiku-5-5",
+        "openai-gpt-6-luna"
+      ],
+      "purpose": "Low-latency status cards, Frigate rule evaluation, digests, and log triage",
+      "context_tokens": 500000,
+      "capabilities": {
+        "function_calling": true,
+        "vision": true,
+        "reasoning": true,
+        "e2ee": false
+      },
+      "traits": [],
+      "pricing_usd_per_1m": {
+        "input": 0.04,
+        "output": 0.3
+      }
+    },
+    "vision_camera": {
+      "primary": "qwen-3-8-27b",
+      "fallbacks": [
+        "qwen-4-35b-a3b",
+        "xiaomi-mimo-v2-6-flash",
+        "google-gemma-4-31b-it"
+      ],
+      "purpose": "Camera snapshot inspection, Frigate/Immich person & scene understanding",
+      "context_tokens": 262144,
+      "capabilities": {
+        "function_calling": true,
+        "vision": true,
+        "reasoning": true,
+        "e2ee": false
+      },
+      "traits": [
+        "default_vision"
+      ],
+      "pricing_usd_per_1m": {
+        "input": 0.45,
+        "output": 3.2
+      }
+    },
+    "deep_sre": {
+      "primary": "deepseek-v4-pro-0813",
+      "fallbacks": [
+        "grok-4-7",
+        "kimi-k3",
+        "qwen-4-35b-a3b"
+      ],
+      "purpose": "Deep HA troubleshooting, YAML/automation authoring, and root-cause analysis",
+      "context_tokens": 1000000,
+      "capabilities": {
+        "function_calling": true,
+        "vision": false,
+        "reasoning": true,
+        "e2ee": false
+      },
+      "traits": [
+        "default_code"
+      ],
+      "pricing_usd_per_1m": {
+        "input": 1.65,
+        "output": 4.95
+      }
+    },
+    "e2ee_private": {
+      "primary": "e2ee-glm-5-3-flash",
+      "fallbacks": [
+        "e2ee-qwen3-8-27b",
+        "e2ee-kimi-k3-1-pro-p",
+        "e2ee-deepseek-v4-1-flash-1017"
+      ],
+      "purpose": "Hardware-enclave TEE E2EE failover for sensitive studio/security queries",
+      "context_tokens": 1000000,
+      "capabilities": {
+        "function_calling": true,
+        "vision": true,
+        "reasoning": true,
+        "e2ee": true
+      },
+      "traits": [],
+      "pricing_usd_per_1m": {
+        "input": 0.16,
+        "output": 0.54
+      }
+    }
+  }
+}
