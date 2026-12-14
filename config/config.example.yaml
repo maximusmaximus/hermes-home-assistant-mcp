@@ -1,15 +1,20 @@
-# Hermes Agent Configuration for Home Assistant MCP
-_config_version: 12
+# Hermes Agent Configuration for Home Assistant + Frigate + Immich MCP
+_config_version: 13
 
 model:
-  default: "deepseek-v4-1-flash"
+  default: "deepseek-v4-1-flash-1017-uncensored"
   provider: "custom"
   base_url: "https://api.venice.ai/api/v1"
-  api_key: "${INFERENCE_API_KEY}"
+  api_key: "${VENICE_API_KEY}"
+  routing_config: "config/model_routing.json"
 
 mcp_servers:
   homeassistant:
     url: "${HOMEASSISTANT_URL}"
     headers:
       Authorization: "Bearer ${MCP_HOMEASSISTANT_API_KEY}"
+    enabled: true
+
+  ha_immich_bridge:
+    url: "http://${MCP_HOST:-127.0.0.1}:${MCP_PORT:-8790}/mcp"
     enabled: true
